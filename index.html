@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
 <title>Tin Whistle Assistant</title>
-<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,700;1,500&family=Inter:wght@400;500;600&family=Source+Code+Pro:wght@500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Libre+Caslon+Text:ital,wght@0,400;0,700;1,400&family=Playfair+Display:ital,wght@0,500;0,700;1,500&family=Hanken+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&family=Source+Code+Pro:wght@500&display=swap" rel="stylesheet">
 <script src="https://cdnjs.cloudflare.com/ajax/libs/abcjs/6.2.2/abcjs-basic-min.js"></script>
 <style>
 :root {
@@ -31,26 +31,62 @@
 --radius:  14px;
 --radius2: 10px;
 }
+[data-theme="dark"] {
+--bg:      #141a14;
+--bg2:     #1c241c;
+--bg3:     #2a342a;
+--white:   #1e281e;
+--green:   #52b788;
+--green2:  #74c69d;
+--green3:  #1a2e22;
+--gold:    #d4a843;
+--gold2:   #e8c060;
+--gold3:   #2a2010;
+--text:    #e8f0e8;
+--text2:   #9ab89a;
+--text3:   #5a7a5a;
+--red:     #e74c3c;
+--red2:    #ff6b5b;
+--blue:    #5dade2;
+--blue2:   #7fb3d3;
+--teal:    #48c9b0;
+--shadow:  0 2px 12px rgba(0,0,0,.35);
+--shadow2: 0 4px 24px rgba(0,0,0,.5);
+}
 *{box-sizing:border-box;margin:0;padding:0;}
-body{background:var(--bg);color:var(--text);font-family:'Inter',sans-serif;
+body{background:var(--bg);color:var(--text);font-family:'Hanken Grotesk','Inter',sans-serif;
 min-height:100vh;display:flex;flex-direction:column;align-items:center;
-padding:0 0 80px;overflow-x:hidden;}
+padding:0 0 80px;overflow-x:hidden;transition:background .25s,color .25s;}
 
 /* ── Top bar ── */
 .topbar{width:100%;max-width:480px;padding:16px 20px 10px;display:flex;
 align-items:center;justify-content:space-between;}
-.app-name{font-family:'Playfair Display',serif;font-size:20px;font-weight:700;
+.topbar-left{display:flex;align-items:center;gap:10px;}
+.app-name{font-family:'Libre Caslon Text',serif;font-size:20px;font-weight:700;
 color:var(--green);letter-spacing:.3px;}
 .app-name span{color:var(--gold);}
 .session-badge{font-size:11px;font-weight:600;background:var(--green3);
 color:var(--green);padding:4px 10px;border-radius:20px;letter-spacing:.5px;}
+.dark-toggle{background:none;border:1.5px solid var(--bg3);border-radius:20px;
+padding:4px 10px;cursor:pointer;font-size:14px;line-height:1;color:var(--text3);
+transition:all .2s;}
+.dark-toggle:hover{border-color:var(--green);color:var(--green);}
+
+/* ── Page hero heading ── */
+.ph{padding:6px 0 14px;}
+.ph-eyebrow{font-size:10px;font-weight:700;letter-spacing:2px;text-transform:uppercase;
+color:var(--green);margin-bottom:4px;opacity:.8;}
+.ph-title{font-family:'Libre Caslon Text',serif;font-size:24px;font-weight:700;
+color:var(--text);margin-bottom:4px;line-height:1.2;}
+.ph-rule{width:32px;height:2px;background:var(--gold);border-radius:2px;margin:6px 0 6px;}
+.ph-sub{font-size:13px;color:var(--text2);line-height:1.5;}
 
 /* ── Bottom Tab Nav ── */
 .tab-nav{position:fixed;bottom:0;left:50%;transform:translateX(-50%);
 width:100%;max-width:480px;background:var(--white);
 border-top:1px solid rgba(45,106,79,.12);
 box-shadow:0 -4px 20px rgba(28,46,32,.08);
-display:flex;z-index:50;}
+display:flex;z-index:50;transition:background .25s;}
 .tab-btn{flex:1;padding:10px 4px 12px;background:transparent;border:none;cursor:pointer;
 font-family:'Inter',sans-serif;font-size:9px;font-weight:600;letter-spacing:.8px;
 text-transform:uppercase;color:var(--text3);transition:all .2s;
@@ -69,7 +105,8 @@ color:var(--text3);margin-bottom:8px;}
 
 /* ── Card ── */
 .card{background:var(--white);border-radius:var(--radius);
-box-shadow:var(--shadow);margin-bottom:12px;overflow:hidden;}
+box-shadow:var(--shadow);margin-bottom:12px;overflow:hidden;
+transition:background .25s,box-shadow .25s;}
 .card-head{padding:14px 16px 0;display:flex;align-items:center;justify-content:space-between;}
 .card-body{padding:14px 16px;}
 
@@ -84,7 +121,7 @@ cursor:pointer;transition:all .2s;color:var(--text3);white-space:nowrap;}
 .note-row{display:flex;align-items:stretch;gap:0;padding:14px 16px;border-bottom:1px solid var(--bg);}
 .note-big-wrap{flex:0 0 auto;display:flex;flex-direction:column;align-items:center;justify-content:center;
 min-width:90px;padding-right:16px;border-right:1px solid var(--bg);}
-.note-big{font-family:'Playfair Display',serif;font-size:56px;font-weight:700;
+.note-big{font-family:'Libre Caslon Text',serif;font-size:56px;font-weight:700;
 color:var(--green);line-height:1;transition:all .12s;min-height:64px;
 display:flex;align-items:center;justify-content:center;}
 .note-big.active{color:var(--gold);transform:scale(1.04);}
@@ -93,9 +130,20 @@ display:flex;align-items:center;justify-content:center;}
 .tuner-col{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;padding-left:16px;}
 .tuner-cents-label{font-size:11px;font-weight:600;text-align:center;margin-top:2px;min-height:14px;}
 
-/* Level bar */
-.level-row{padding:0 16px 12px;display:flex;align-items:center;gap:8px;}
-.level-label{font-size:9px;font-weight:600;color:var(--text3);letter-spacing:.8px;text-transform:uppercase;white-space:nowrap;}
+/* Stat bars — signal, stability, breath */
+.stats-row{padding:10px 16px 14px;display:flex;flex-direction:column;gap:8px;}
+.stat-item{display:flex;align-items:center;gap:8px;}
+.stat-label{font-size:9px;font-weight:700;color:var(--text3);letter-spacing:.8px;
+text-transform:uppercase;white-space:nowrap;min-width:64px;}
+.stat-track{flex:1;height:4px;background:var(--bg3);border-radius:2px;overflow:hidden;}
+.stat-fill{height:100%;width:0%;border-radius:2px;transition:width .1s;}
+.stat-fill.signal{background:linear-gradient(90deg,var(--green2),var(--gold2));}
+.stat-fill.stability{background:var(--teal);transition:width .3s;}
+.stat-fill.breath{background:linear-gradient(90deg,var(--blue2),var(--teal));transition:width .2s;}
+.stat-value{font-size:9px;font-weight:600;color:var(--text3);min-width:28px;text-align:right;}
+
+/* Level bar (kept for compat, hidden in favour of stats-row) */
+.level-row{display:none;}
 .level-track{flex:1;height:4px;background:var(--bg);border-radius:2px;overflow:hidden;}
 .level-fill{height:100%;width:0%;background:linear-gradient(90deg,var(--green2),var(--gold2));
 border-radius:2px;transition:width .07s;}
@@ -111,7 +159,7 @@ background:transparent;color:var(--text2);cursor:pointer;padding:4px 10px;
 font-family:'Inter',sans-serif;transition:all .18s;}
 .ticker-clear:hover{border-color:var(--green);color:var(--green);}
 .ticker-body{padding:14px 16px;}
-.ticker-line{font-family:'Playfair Display',serif;font-size:18px;font-weight:700;
+.ticker-line{font-family:'Libre Caslon Text',serif;font-size:18px;font-weight:700;
 color:var(--text);line-height:1.7;min-height:28px;word-break:break-word;
 letter-spacing:1px;}
 .ticker-line .tn{display:inline;color:var(--green);transition:color .1s;}
@@ -140,7 +188,7 @@ box-shadow:0 2px 8px rgba(45,106,79,.25);}
 /* Notes view */
 .notes-view{padding:12px 16px 16px;display:flex;flex-direction:column;gap:10px;}
 .note-view-row{display:flex;align-items:center;gap:12px;}
-.nv-name{font-family:'Playfair Display',serif;font-size:36px;font-weight:700;
+.nv-name{font-family:'Libre Caslon Text',serif;font-size:36px;font-weight:700;
 color:var(--green);min-width:50px;}
 .nv-details{flex:1;}
 .nv-abc{font-family:'Source Code Pro',monospace;font-size:14px;color:var(--gold);font-weight:500;}
@@ -218,9 +266,9 @@ font-size:12px;color:var(--gold);font-weight:500;margin-bottom:0;}
 .ln-dot-gold{width:8px;height:8px;border-radius:50%;background:var(--gold);display:inline-block;}
 .letter-sheet{background:var(--white);border-radius:var(--radius2);box-shadow:var(--shadow);
 padding:16px 18px;}
-.letter-sheet-title{font-family:'Playfair Display',serif;font-size:16px;font-weight:700;
+.letter-sheet-title{font-family:'Libre Caslon Text',serif;font-size:16px;font-weight:700;
 color:var(--text);margin-bottom:12px;padding-bottom:8px;border-bottom:1px solid var(--bg);}
-.letter-line{font-family:'Playfair Display',serif;font-size:17px;font-weight:700;
+.letter-line{font-family:'Libre Caslon Text',serif;font-size:17px;font-weight:700;
 line-height:2.1;letter-spacing:1.5px;color:var(--text);margin-bottom:2px;
 word-break:break-word;}
 .letter-line .ln{color:var(--green);}
@@ -292,9 +340,9 @@ font-size:12px;font-weight:600;cursor:pointer;border:none;transition:all .18s;}
 /* My Tunes letter sheet inside tune card */
 .mt-letter-sheet{background:var(--bg);border-radius:10px;padding:14px 16px;margin-top:10px;
 border-left:3px solid var(--green);}
-.mt-letter-title{font-family:'Playfair Display',serif;font-size:14px;font-weight:700;
+.mt-letter-title{font-family:'Libre Caslon Text',serif;font-size:14px;font-weight:700;
 color:var(--green);margin-bottom:8px;}
-.mt-letter-line{font-family:'Playfair Display',serif;font-size:16px;font-weight:700;
+.mt-letter-line{font-family:'Libre Caslon Text',serif;font-size:16px;font-weight:700;
 line-height:2;letter-spacing:1.5px;color:var(--text);word-break:break-word;}
 .mt-letter-line .ln{color:var(--green);}
 .mt-letter-line .ln.hi{color:var(--gold);}
@@ -314,10 +362,7 @@ padding:8px 4px;text-align:center;cursor:pointer;transition:all .18s;box-shadow:
 color:var(--green);text-align:center;margin:8px 0 2px;}
 .ref-sub{font-size:12px;color:var(--text2);text-align:center;margin-bottom:10px;}
 
-/* ── Page header ── */
-.ph{padding:6px 0 14px;}
-.ph-title{font-family:'Playfair Display',serif;font-size:22px;font-weight:700;color:var(--text);margin-bottom:2px;}
-.ph-sub{font-size:13px;color:var(--text2);}
+/* ── Page header (legacy kept for compat) ── */
 
 /* ── Confirm notice ── */
 .confirm-notice{background:#fff3cd;border:1px solid #ffc107;border-radius:8px;padding:10px 12px;
@@ -327,12 +372,24 @@ font-size:12px;color:#856404;margin-bottom:10px;display:flex;gap:7px;align-items
 <body>
 
 <div class="topbar">
-  <div class="app-name">Tin<span>Whistle</span></div>
-  <div class="session-badge" id="session-type-badge">D Whistle</div>
+  <div class="topbar-left">
+    <div class="app-name">Tin<span>Whistle</span></div>
+  </div>
+  <div style="display:flex;align-items:center;gap:8px;">
+    <button class="dark-toggle" id="dark-toggle" onclick="toggleDark()" title="Toggle dark mode">🌙</button>
+    <div class="session-badge" id="session-type-badge">D Whistle</div>
+  </div>
 </div>
 
 <!-- ═══ PAGE: LISTEN ═══ -->
 <div class="page active" id="page-listen">
+
+  <div class="ph">
+    <div class="ph-eyebrow">Tuner &amp; Analysis</div>
+    <div class="ph-title">Listening Mode</div>
+    <div class="ph-rule"></div>
+    <div class="ph-sub">Real-time pitch detection and breath feedback while you play</div>
+  </div>
 
   <!-- Compact Note + Tuner card -->
   <div class="card">
@@ -362,6 +419,23 @@ font-size:12px;color:#856404;margin-bottom:10px;display:flex;gap:7px;align-items
     <div class="level-row">
       <div class="level-label">Signal</div>
       <div class="level-track"><div class="level-fill" id="level-fill"></div></div>
+    </div>
+    <div class="stats-row">
+      <div class="stat-item">
+        <span class="stat-label">Signal</span>
+        <div class="stat-track"><div class="stat-fill signal" id="stat-signal"></div></div>
+        <span class="stat-value" id="stat-signal-val"></span>
+      </div>
+      <div class="stat-item">
+        <span class="stat-label">Stability</span>
+        <div class="stat-track"><div class="stat-fill stability" id="stat-stability"></div></div>
+        <span class="stat-value" id="stat-stability-val"></span>
+      </div>
+      <div class="stat-item">
+        <span class="stat-label">Breath</span>
+        <div class="stat-track"><div class="stat-fill breath" id="stat-breath"></div></div>
+        <span class="stat-value" id="stat-breath-val"></span>
+      </div>
     </div>
     <div class="type-row">
       <div class="sec-label" style="width:100%;margin-bottom:4px">Session Type</div>
@@ -452,8 +526,10 @@ font-size:12px;color:#856404;margin-bottom:10px;display:flex;gap:7px;align-items
 <!-- ═══ PAGE: IDENTIFY ═══ -->
 <div class="page" id="page-identify">
   <div class="ph">
+    <div class="ph-eyebrow">Ear Training</div>
     <div class="ph-title">Identify the Tune</div>
-    <div class="ph-sub">Play a phrase on the Listen tab, then identify it here</div>
+    <div class="ph-rule"></div>
+    <div class="ph-sub">Play a phrase on the Listen tab, then let Claude match it against the traditional repertoire</div>
   </div>
 
   <div class="card">
@@ -513,8 +589,10 @@ font-size:12px;color:#856404;margin-bottom:10px;display:flex;gap:7px;align-items
 <!-- ═══ PAGE: ORNAMENTS ═══ -->
 <div class="page" id="page-ornaments">
   <div class="ph">
+    <div class="ph-eyebrow">Technique Gallery</div>
     <div class="ph-title">Session Ornaments</div>
-    <div class="ph-sub">The secret language of traditional music</div>
+    <div class="ph-rule"></div>
+    <div class="ph-sub">The secret language of traditional music — tap any technique for a slow-motion breakdown</div>
   </div>
   <div class="orn-grid">
     <div class="orn-card" onclick="showOrn('cut',this)"><div class="orn-icon">✂️</div><div class="orn-name">Cut</div><div class="orn-tag">Grace note above</div></div>
@@ -530,8 +608,10 @@ font-size:12px;color:#856404;margin-bottom:10px;display:flex;gap:7px;align-items
 <!-- ═══ PAGE: MY TUNES ═══ -->
 <div class="page" id="page-mytunes">
   <div class="ph">
+    <div class="ph-eyebrow">Your Library</div>
     <div class="ph-title">My Tunes</div>
-    <div class="ph-sub">Scan or upload your paper sheet music</div>
+    <div class="ph-rule"></div>
+    <div class="ph-sub">Digitise your paper sheet music — Claude reads and transcribes it into letter notation</div>
   </div>
   <div class="upload-zone" id="upload-zone" onclick="document.getElementById('file-input').click()"
     ondrop="handleDrop(event)" ondragover="handleDragOver(event)" ondragleave="handleDragLeave(event)">
@@ -549,8 +629,10 @@ font-size:12px;color:#856404;margin-bottom:10px;display:flex;gap:7px;align-items
 <!-- ═══ PAGE: REFERENCE ═══ -->
 <div class="page" id="page-reference">
   <div class="ph">
+    <div class="ph-eyebrow">Reference Guide</div>
     <div class="ph-title">D Whistle Fingerings</div>
-    <div class="ph-sub">Tap any note to see the fingering</div>
+    <div class="ph-rule"></div>
+    <div class="ph-sub">Tap any note to see the fingering for both octaves</div>
   </div>
   <div class="confirm-notice">
     ⚠️ <span>Second octave fingerings — thumb shown as <strong>open</strong> (lifted) for high notes. Please confirm all positions are correct.</span>
@@ -701,11 +783,37 @@ let fingerView='holes';
 let sessionType='Reel';
 let uploadedTunes=[];
 
+// Stat tracking
+let stabilityScore=0;   // 0–100: how steady the detected note is
+let breathSmooth=0;     // smoothed RMS for breath flow
+let stableHistory=[];   // rolling window for stability calc
+const STAB_WINDOW=20;
+
 // Ticker state
 let tickerTokens=[];      // array of {text, high, type} — type: 'note'|'dash'|'end'
 let lastTickerNote=null;
 let holdCount=0;
 const HOLD_THRESHOLD=8;   // frames before adding a dash
+
+// ══════════════════════════════════════════
+// DARK MODE
+// ══════════════════════════════════════════
+(function(){
+  const stored=localStorage.getItem('tw-theme');
+  if(stored==='dark') document.documentElement.setAttribute('data-theme','dark');
+})();
+function toggleDark(){
+  const isDark=document.documentElement.getAttribute('data-theme')==='dark';
+  document.documentElement.setAttribute('data-theme',isDark?'light':'dark');
+  localStorage.setItem('tw-theme',isDark?'light':'dark');
+  document.getElementById('dark-toggle').textContent=isDark?'🌙':'☀️';
+}
+// Set correct icon on load
+document.addEventListener('DOMContentLoaded',()=>{
+  const isDark=document.documentElement.getAttribute('data-theme')==='dark';
+  const btn=document.getElementById('dark-toggle');
+  if(btn) btn.textContent=isDark?'☀️':'🌙';
+});
 
 // ══════════════════════════════════════════
 // TABS
@@ -935,18 +1043,47 @@ function updateBuf(){
 // ══════════════════════════════════════════
 // AUDIO LOOP
 // ══════════════════════════════════════════
+function updateStats(rmsVal, isOnNote){
+  // Signal level
+  const signalPct=Math.min(100,rmsVal*380);
+  document.getElementById('stat-signal').style.width=signalPct+'%';
+  document.getElementById('level-fill').style.width=signalPct+'%';
+  const sigLbl=signalPct<5?'—':signalPct<30?'Soft':signalPct<65?'Good':'Strong';
+  document.getElementById('stat-signal-val').textContent=sigLbl;
+
+  // Breath flow — smoothed RMS, maps to playing feel
+  breathSmooth=breathSmooth*0.85+rmsVal*0.15;
+  const breathPct=Math.min(100,breathSmooth*420);
+  document.getElementById('stat-breath').style.width=breathPct+'%';
+  const breathLbl=breathPct<5?'—':breathPct<25?'Light':breathPct<55?'Steady':breathPct<80?'Full':'Strong';
+  document.getElementById('stat-breath-val').textContent=breathLbl;
+
+  // Stability — rolling window of whether same note is held
+  stableHistory.push(isOnNote?1:0);
+  if(stableHistory.length>STAB_WINDOW) stableHistory.shift();
+  const stabPct=stableHistory.length>0
+    ?(stableHistory.filter(v=>v).length/stableHistory.length)*100:0;
+  // Only show stability when actively playing
+  const showStab=signalPct>8;
+  document.getElementById('stat-stability').style.width=(showStab?stabPct:0)+'%';
+  const stabLbl=!showStab?'—':stabPct<40?'Wobbly':stabPct<70?'Good':stabPct<90?'Solid':'Locked';
+  document.getElementById('stat-stability-val').textContent=stabLbl;
+}
+
 function loop(){
   if(!running)return;
   const buf=new Float32Array(analyser.fftSize);
   analyser.getFloatTimeDomainData(buf);
   let rms=0;for(let i=0;i<buf.length;i++)rms+=buf[i]*buf[i];
-  document.getElementById('level-fill').style.width=Math.min(100,Math.sqrt(rms/buf.length)*380)+'%';
+  rms=Math.sqrt(rms/buf.length);
   const f=autoCorr(buf,actx.sampleRate);
   const ne=document.getElementById('note-display');
 
+  let isOnNote=false;
   if(f>250&&f<1280){
     const ni=freqToNote(f),wk=findKey(f);
     if(ni){
+      isOnNote=true;
       document.getElementById('freq-hz').textContent=f.toFixed(0)+' Hz';
       setTuner(calcCents(f,wk));
       if(ni.full===lastNote) stableCount++;
@@ -959,23 +1096,18 @@ function loop(){
           document.getElementById('note-oct-lbl').textContent='Oct '+ni.octave;
           setWhistle(wk);
           if(fingerView==='notes') updateNotesView(wk);
-          // Add to identify buffer
           if(noteBuf[noteBuf.length-1]!==ni.full){
             noteBuf.push(ni.full);if(noteBuf.length>8)noteBuf.shift();
             updateBuf();
           }
-          // Add to ticker
           if(wk && lastTickerNote!==wk){
             addTickerNote(wk);
             lastTickerNote=wk;
           }
           holdCount=0;
         } else {
-          // same note still sounding — count holds
           holdCount++;
-          if(holdCount===HOLD_THRESHOLD){
-            addTickerDash();
-          }
+          if(holdCount===HOLD_THRESHOLD) addTickerDash();
         }
         setTimeout(()=>ne.classList.remove('active'),100);
       }
@@ -993,6 +1125,7 @@ function loop(){
       if(fingerView==='notes') updateNotesView(null);
     }
   }
+  updateStats(rms, isOnNote);
   rafId=requestAnimationFrame(loop);
 }
 
@@ -1033,6 +1166,13 @@ function stopL(){
   document.getElementById('freq-hz').textContent='— Hz';
   document.getElementById('note-oct-lbl').textContent='';
   document.getElementById('level-fill').style.width='0%';
+  ['stat-signal','stat-stability','stat-breath'].forEach(id=>{
+    const el=document.getElementById(id);if(el)el.style.width='0%';
+  });
+  ['stat-signal-val','stat-stability-val','stat-breath-val'].forEach(id=>{
+    const el=document.getElementById(id);if(el)el.textContent='—';
+  });
+  breathSmooth=0;stableHistory=[];
   setWhistle(null);setTuner(null);
   lastTickerNote=null;holdCount=0;
 }
